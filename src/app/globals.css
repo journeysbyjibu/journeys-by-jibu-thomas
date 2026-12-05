@@ -1,0 +1,563 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-apple-stack: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Google Sans", var(--font-sans), "Inter", "Helvetica Neue", system-ui, sans-serif;
+    --apple-google-font: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Google Sans", var(--font-sans), "Inter", "Helvetica Neue", Arial, sans-serif;
+    --jbjt-ivory: #FFFCF5;
+    --jbjt-sand: #E9E0D2;
+    --jbjt-forest: #183D2B;
+    --jbjt-earth: #8B5E35;
+    --jbjt-ink: #242424;
+  }
+
+  html,
+  body {
+    background-color: #FFFCF5;
+    color: #242424;
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100vw;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--apple-google-font);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.014em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--apple-google-font);
+    letter-spacing: -0.024em;
+    font-weight: 300;
+  }
+
+  /* Accessible visible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid #8B5E35;
+    outline-offset: 2px;
+  }
+}
+
+/* Unified slim Google/Apple sans-serif typography matching .editorial-heading */
+.font-serif {
+  font-family: var(--apple-google-font) !important;
+  font-weight: 300;
+  word-spacing: 0.02em;
+}
+
+.font-serif:not([class*="tracking-"]) {
+  letter-spacing: -0.022em;
+}
+
+.font-sans,
+.font-display {
+  font-family: var(--apple-google-font) !important;
+}
+
+/* Harmonized dual-voice section & page heading pairing with rich luxury dual-tone gradients */
+@keyframes editorial-gold-shimmer {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.editorial-heading {
+  font-family: var(--apple-google-font);
+  font-weight: 300;
+  letter-spacing: -0.022em;
+  word-spacing: 0.02em;
+  line-height: 1.13;
+  text-wrap: balance;
+  background-image: linear-gradient(120deg,
+      #0A1C13 0%,
+      #183D2B 38%,
+      #2A6145 72%,
+      #122E20 100%);
+  background-size: 200% auto;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #183D2B;
+  -webkit-text-fill-color: transparent;
+  font-feature-settings: "kern" 1, "liga" 1;
+  transition:
+    background-position 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-heading:hover,
+.group\/header:hover .editorial-heading {
+  background-position: 100% 50%;
+}
+
+.editorial-accent {
+  position: relative;
+  display: inline;
+  font-family: var(--font-serif), "Newsreader", "Georgia", serif !important;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.09em;
+  letter-spacing: -0.01em;
+  padding-inline: 0.04em 0.14em;
+  background-image: linear-gradient(115deg,
+      #6B421D 0%,
+      #9C6B38 26%,
+      #D6A868 50%,
+      #9B6A37 74%,
+      #5C3716 100%);
+  background-size: 230% auto;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #7A5029;
+  -webkit-text-fill-color: transparent;
+  font-feature-settings: "kern" 1, "liga" 1;
+  animation: editorial-gold-shimmer 7.5s ease-in-out infinite;
+  transition:
+    background-position 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-heading:hover .editorial-accent,
+.group\/header:hover .editorial-accent {
+  background-position: 100% 50%;
+  filter: drop-shadow(0 6px 18px rgba(181, 134, 76, 0.28));
+}
+
+.editorial-eyebrow {
+  font-family: var(--apple-google-font);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 600;
+  background-image: linear-gradient(90deg, #7A5029 0%, #B8874D 55%, #8B5E35 100%);
+  background-size: 180% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #7A5029;
+  -webkit-text-fill-color: transparent;
+  transition: background-position 0.6s ease;
+}
+
+.group\/header:hover .editorial-eyebrow {
+  background-position: 100% 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-accent {
+    animation: none !important;
+  }
+}
+
+/* Compositor-only hero entrance animations (no JS hydration delay for LCP) */
+@keyframes hero-unfold {
+  0% {
+    transform: translate3d(0, 75%, 0) skewY(2deg);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) skewY(0deg);
+  }
+}
+
+@keyframes hero-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-unfold-line-1 {
+  animation: hero-unfold 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.hero-unfold-line-2 {
+  animation: hero-unfold 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.hero-fade-copy {
+  animation: hero-fade-up 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.hero-fade-cta {
+  animation: hero-fade-up 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
+}
+
+html[data-home-loader="active"] .hero-unfold-line-1,
+html[data-home-loader="active"] .hero-unfold-line-2,
+html[data-home-loader="active"] .hero-fade-copy,
+html[data-home-loader="active"] .hero-fade-cta {
+  animation: none;
+  opacity: 0;
+}
+
+html[data-home-loader="active"] .hero-unfold-line-1,
+html[data-home-loader="active"] .hero-unfold-line-2 {
+  opacity: 1;
+  transform: translate3d(0, 75%, 0) skewY(2deg);
+}
+
+#home-session-loader {
+  display: none;
+}
+
+html[data-home-loader="active"] #home-session-loader {
+  display: flex;
+}
+
+html[data-home-loader="active"],
+html[data-home-loader="active"] body {
+  overflow: hidden !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-unfold-line-1,
+  .hero-unfold-line-2,
+  .hero-fade-copy,
+  .hero-fade-cta {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Tactile editorial underline hover sweep */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Kinetic wipe button with bottom-up organic fill & vertical label slot */
+.btn-kinetic {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease, border-color 0.35s ease;
+}
+
+.btn-kinetic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--btn-hover-bg, #8B5E35);
+  transform: translateY(102%);
+  border-radius: inherit;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.btn-kinetic:hover::before {
+  transform: translateY(0%);
+}
+
+.btn-kinetic:active {
+  transform: scale(0.985);
+}
+
+/* Pointer-tracking golden-hour spotlight & micro 3D tilt (zero-rerender CSS vars) */
+.spotlight-card {
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+}
+
+.tilt-surface {
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-sheen {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 252, 245, 0.16),
+      transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.group:hover .spotlight-sheen,
+.spotlight-card:hover .spotlight-sheen {
+  opacity: 1;
+}
+
+/* Gallery sibling focus isolation (dim & settle adjacent cards on hover) */
+@media (hover: hover) {
+  .editorial-focus-group:hover .editorial-focus-card:not(:hover) {
+    opacity: 0.68;
+    filter: saturate(0.75);
+    transform: scale(0.982);
+  }
+}
+
+.editorial-focus-card {
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Center-outward hairline rule hover */
+.center-rule-hover {
+  position: relative;
+}
+
+.center-rule-hover::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background-color: #8B5E35;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.center-rule-hover:hover::before {
+  transform: scaleX(1);
+}
+
+/* Warm sunlight film-grade transition on photography hover */
+.media-film-hover {
+  filter: saturate(0.92) contrast(0.98);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .media-film-hover {
+  transform: scale(1.045);
+  filter: saturate(1.06) contrast(1.02);
+}
+
+.font-light {
+  font-weight: 300;
+}
+
+.font-extralight,
+.font-thin {
+  font-weight: 200;
+}
+
+/* Lenis smooth momentum scrolling support */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+html {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide scrollbar for horizontal tab lists */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Modal open state */
+body.modal-open,
+html.modal-open {
+  overflow: hidden !important;
+  touch-action: none;
+}
+
+/* Editorial proportions */
+.aspect-editorial {
+  aspect-ratio: 4 / 5;
+}
+
+.aspect-landscape {
+  aspect-ratio: 16 / 10;
+}
+
+.aspect-panoramic {
+  aspect-ratio: 21 / 9;
+}
+
+/* GPU-accelerated infinite marquee animations */
+@keyframes marquee-horizontal-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-horizontal-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-horizontal-left 52s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-horizontal-right 56s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle ambient ken burns */
+@keyframes ken-burns-slow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.04) translate3d(-0.4%, -0.4%, 0);
+  }
+
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-slow 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Fine scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fdfbf7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8cbbb;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B5E35;
+}
+
+@keyframes travel-dash-flow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: -40;
+  }
+}
+
+.travel-motif {
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.48;
+}
+
+.travel-motif:hover {
+  opacity: 0.92;
+  filter: drop-shadow(0 8px 16px rgba(139, 94, 53, 0.16));
+}
+
+.travel-motif:hover .travel-dash-animated {
+  animation: travel-dash-flow 1.8s linear infinite;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-ken-burns,
+  .travel-motif:hover .travel-dash-animated {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
