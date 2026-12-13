@@ -75,6 +75,42 @@ export default function JournalClient() {
         </p>
       </header>
 
+      {/* Featured Seasonal Guide */}
+      <Link
+        href="/kerala-travel-guide/christmas-new-year-in-kerala"
+        className="group block rounded-2xl bg-white border border-[#E9E0D2] hover:border-[#8B5E35]/70 overflow-hidden transition-all duration-300 shadow-[0_10px_30px_rgba(24,61,43,0.04)]"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6 p-5 sm:p-7">
+          <div className="md:col-span-3">
+            <div className="relative aspect-square max-w-[220px] mx-auto md:mx-0 rounded-xl overflow-hidden border border-[#E9E0D2] bg-[#FFFCF5]">
+              <Image
+                src="/images/POSTERS/christmas-new-year-kerala-journeys-by-jibu-thomas.png"
+                alt="Christmas & New Year in Kerala — Journeys by Jibu Thomas"
+                fill
+                sizes="(max-width: 768px) 220px, 220px"
+                className="object-contain"
+              />
+            </div>
+          </div>
+          <div className="md:col-span-9 space-y-3">
+            <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-[#8B5E35] font-semibold">
+              <span className="w-4 h-[1px] bg-[#8B5E35]" />
+              <span>Festive Season Special Guide</span>
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#183D2B] font-light group-hover:text-[#8B5E35] transition-colors">
+              Christmas &amp; New Year in Kerala
+            </h2>
+            <p className="text-sm text-[#242424]/80 font-light leading-relaxed max-w-2xl">
+              Celebrate somewhere extraordinary across Fort Kochi (Cochin Carnival until 1 January 2027), Munnar, Wayanad, Alleppey, Kumarakom, Varkala, Marari, Kannur and Kasaragod.
+            </p>
+            <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold text-[#183D2B] group-hover:text-[#8B5E35] transition-colors pt-1">
+              <span>Read Festive Guide</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </span>
+          </div>
+        </div>
+      </Link>
+
       {/* Filter Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
         {categories.map((tab) => (

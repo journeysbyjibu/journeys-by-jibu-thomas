@@ -89,6 +89,7 @@ export function invalidateContentCache() {
     revalidatePath("/experiences");
     revalidatePath("/experiences/[id]", "page");
     revalidatePath("/journal");
+    revalidatePath("/kerala-travel-guide/christmas-new-year-in-kerala");
     revalidatePath("/blog");
     revalidatePath("/blog/[id]", "page");
     revalidatePath("/about");
