@@ -3,7 +3,7 @@
  * Verified against Google Search & Schema.org standards
  */
 
-import { SITE_URL, getCanonicalUrl } from "./seo";
+import { SITE_URL, DEFAULT_OG_IMAGE_URL, getCanonicalUrl } from "./seo";
 
 function clampDesc(text?: string, maxLen = 158): string {
   const clean = String(text || "").replace(/\s+/g, " ").trim();
@@ -14,7 +14,7 @@ function clampDesc(text?: string, maxLen = 158): string {
 }
 
 function toAbsoluteUrl(img?: string): string {
-  if (!img) return `${SITE_URL}/images/generated/hero-kerala.webp`;
+  if (!img) return DEFAULT_OG_IMAGE_URL;
   return img.startsWith("http") ? img : `${SITE_URL}${img.startsWith("/") ? img : `/${img}`}`;
 }
 

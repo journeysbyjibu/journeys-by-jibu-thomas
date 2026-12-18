@@ -7,7 +7,9 @@ import AssetPreloader from "@/components/AssetPreloader";
 import NavigationProgressBar from "@/components/NavigationProgressBar";
 import {
   ALL_LOCAL_KEYWORDS,
+  buildDefaultOgImage,
   buildRootJsonLdGraph,
+  DEFAULT_OG_IMAGE_URL,
   SITE_URL,
 } from "@/lib/seo";
 
@@ -75,12 +77,9 @@ export const metadata: Metadata = {
     alternateLocale: ["en_GB", "en_US", "en_AU"],
     type: "website",
     images: [
-      {
-        url: "/images/generated/hero-kerala.webp",
-        width: 1200,
-        height: 630,
-        alt: "Journeys by Jibu Thomas — Kerala & Wayanad Private Tour Operator",
-      },
+      buildDefaultOgImage(
+        "Journeys by Jibu Thomas — Kerala & Wayanad Private Tour Operator"
+      ),
     ],
   },
   twitter: {
@@ -88,7 +87,7 @@ export const metadata: Metadata = {
     title: "Journeys by Jibu Thomas | Kerala Private Tour Operator",
     description:
       "Private, chauffeur-driven Kerala, Wayanad & South India journeys from Calicut personally planned by Jibu Thomas.",
-    images: ["/images/generated/hero-kerala.webp"],
+    images: [DEFAULT_OG_IMAGE_URL],
   },
   robots: {
     index: true,

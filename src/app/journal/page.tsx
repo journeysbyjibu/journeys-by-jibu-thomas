@@ -8,7 +8,12 @@ import { getLiveWebsiteContent } from "@/lib/contentService";
 import { isPubliclyPublished } from "@/lib/businessConfig";
 import { INITIAL_FAQS } from "@/lib/seedData";
 import { generateJournalGuideSchema } from "@/lib/schemas";
-import { generateBreadcrumbSchema, SITE_URL } from "@/lib/seo";
+import {
+  buildDefaultOgImage,
+  DEFAULT_OG_IMAGE_URL,
+  generateBreadcrumbSchema,
+  SITE_URL,
+} from "@/lib/seo";
 
 export const revalidate = 300;
 
@@ -36,20 +41,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     alternateLocale: ["en_GB", "en_US", "en_AU"],
-    images: [
-      {
-        url: "/images/generated/tea-plantation-approach.webp",
-        width: 1200,
-        height: 630,
-        alt: "Kerala & South India travel planning guide",
-      },
-    ],
+    images: [buildDefaultOgImage("Kerala & South India travel planning guide")],
   },
   twitter: {
     card: "summary_large_image",
     title: "Kerala Travel Guide & Planning FAQs | Journeys by Jibu Thomas",
     description: "Practical editorial advice & FAQs for planning slow-paced South India journeys.",
-    images: ["/images/generated/tea-plantation-approach.webp"],
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 

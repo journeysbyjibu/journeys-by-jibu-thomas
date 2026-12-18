@@ -8,7 +8,12 @@ import { EXPERIENCES_DATA } from "@/data/experiences";
 import { getLiveWebsiteContent } from "@/lib/contentService";
 import { isPubliclyPublished } from "@/lib/businessConfig";
 import { generateExperiencesSchema } from "@/lib/schemas";
-import { generateBreadcrumbSchema, SITE_URL } from "@/lib/seo";
+import {
+  buildDefaultOgImage,
+  DEFAULT_OG_IMAGE_URL,
+  generateBreadcrumbSchema,
+  SITE_URL,
+} from "@/lib/seo";
 
 export const revalidate = 300;
 
@@ -38,19 +43,16 @@ export const metadata: Metadata = {
     locale: "en_IN",
     alternateLocale: ["en_GB", "en_US", "en_AU"],
     images: [
-      {
-        url: "/images/generated/coastal-varkala.webp",
-        width: 1200,
-        height: 630,
-        alt: "Curated Kerala & Wayanad private travel experiences",
-      },
+      buildDefaultOgImage(
+        "Curated Kerala & Wayanad private travel experiences"
+      ),
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Kerala & Wayanad Travel Experiences | Journeys by Jibu Thomas",
     description: "Privately guided authentic experiences across Kerala, Wayanad & South India.",
-    images: ["/images/generated/coastal-varkala.webp"],
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 

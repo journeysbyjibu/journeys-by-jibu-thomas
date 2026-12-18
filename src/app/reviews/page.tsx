@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import ReviewsClient from "./ReviewsClient";
 import { generateReviewsPageSchema } from "@/lib/schemas";
-import { generateBreadcrumbSchema, SITE_URL } from "@/lib/seo";
+import {
+  buildDefaultOgImage,
+  DEFAULT_OG_IMAGE_URL,
+  generateBreadcrumbSchema,
+  SITE_URL,
+} from "@/lib/seo";
 
 export const revalidate = 300;
 
@@ -25,20 +30,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     alternateLocale: ["en_GB", "en_US", "en_AU"],
-    images: [
-      {
-        url: "/images/generated/hero-kerala.webp",
-        width: 1200,
-        height: 630,
-        alt: "Guest Reviews — Journeys by Jibu Thomas",
-      },
-    ],
+    images: [buildDefaultOgImage("Guest Reviews — Journeys by Jibu Thomas")],
   },
   twitter: {
     card: "summary_large_image",
     title: "Guest Reviews — Kerala Private Tours | Journeys by Jibu Thomas",
     description: "Genuine guest reviews from Kerala, Wayanad & South India journeys.",
-    images: ["/images/generated/hero-kerala.webp"],
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 

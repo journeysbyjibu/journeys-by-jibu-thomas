@@ -4,7 +4,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import BlogClient from "./BlogClient";
-import { generateBreadcrumbSchema, SITE_URL } from "@/lib/seo";
+import {
+  buildDefaultOgImage,
+  DEFAULT_OG_IMAGE_URL,
+  generateBreadcrumbSchema,
+  SITE_URL,
+} from "@/lib/seo";
 
 export const revalidate = 300;
 
@@ -33,20 +38,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     alternateLocale: ["en_GB", "en_US", "en_AU"],
-    images: [
-      {
-        url: "/images/generated/tea-plantation-approach.webp",
-        width: 1200,
-        height: 630,
-        alt: "Kerala & Malabar travel blog",
-      },
-    ],
+    images: [buildDefaultOgImage("Kerala & Malabar travel blog")],
   },
   twitter: {
     card: "summary_large_image",
     title: "Kerala & Malabar Travel Stories Blog | Journeys by Jibu Thomas",
     description: "Travel stories and field perspectives across Kerala & South India.",
-    images: ["/images/generated/tea-plantation-approach.webp"],
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 

@@ -6,7 +6,13 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import JourneysClient from "./JourneysClient";
 import { SIGNATURE_JOURNEYS } from "@/data/journeys";
 import { generateJourneysSchema } from "@/lib/schemas";
-import { generateBreadcrumbSchema, LOCAL_SEO_KEYWORDS, SITE_URL } from "@/lib/seo";
+import {
+  buildDefaultOgImage,
+  DEFAULT_OG_IMAGE_URL,
+  generateBreadcrumbSchema,
+  LOCAL_SEO_KEYWORDS,
+  SITE_URL,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Bespoke Kerala & South India Tours",
@@ -28,12 +34,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     alternateLocale: ["en_GB", "en_US", "en_AU"],
     images: [
-      {
-        url: "/images/generated/houseboat-backwaters.webp",
-        width: 1200,
-        height: 630,
-        alt: "Private houseboat & chauffeur holiday across Kerala",
-      },
+      buildDefaultOgImage(
+        "Private houseboat & chauffeur holiday across Kerala"
+      ),
     ],
   },
   twitter: {
@@ -41,7 +44,7 @@ export const metadata: Metadata = {
     title: "Bespoke Kerala & South India Tours | Journeys by Jibu Thomas",
     description:
       "Privately planned chauffeur-driven Kerala, Wayanad & South India itineraries by Jibu Thomas.",
-    images: ["/images/generated/houseboat-backwaters.webp"],
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 

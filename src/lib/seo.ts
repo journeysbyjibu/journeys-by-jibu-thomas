@@ -14,6 +14,22 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   "https://www.journeysbyjibuthomas.com";
 
+export const DEFAULT_OG_IMAGE_PATH = "/images/journeys-hero-og.jpg";
+export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`;
+
+export function buildDefaultOgImage(
+  alt = "Journeys by Jibu Thomas — Travel, Tailored Around You"
+) {
+  return {
+    url: DEFAULT_OG_IMAGE_URL,
+    secureUrl: DEFAULT_OG_IMAGE_URL,
+    width: 1200,
+    height: 675,
+    type: "image/jpeg",
+    alt,
+  };
+}
+
 export const BRAND_NAME = siteConfig.brand.name;
 export const FOUNDER_NAME = "Jibu Thomas";
 export const FOUNDER_TITLE = "Founder & Travel Curator";
@@ -132,7 +148,7 @@ export const BUSINESS_INFO = {
   alternateName: "Journeys by Jibu",
   url: SITE_URL,
   logo: `${SITE_URL}/images/logo.webp`,
-  image: `${SITE_URL}/images/generated/hero-kerala.webp`,
+  image: DEFAULT_OG_IMAGE_URL,
   telephone: siteConfig.contact.phoneDisplay,
   email: siteConfig.contact.email,
   founder: {

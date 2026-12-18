@@ -1,7 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
 import ContactClient from "./ContactClient";
-import { generateBreadcrumbSchema, SITE_URL } from "@/lib/seo";
+import {
+  buildDefaultOgImage,
+  DEFAULT_OG_IMAGE_URL,
+  generateBreadcrumbSchema,
+  SITE_URL,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contact Jibu Thomas — Kozhikode Desk",
@@ -27,12 +32,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     alternateLocale: ["en_GB", "en_US", "en_AU"],
     images: [
-      {
-        url: "/images/generated/hero-kerala.webp",
-        width: 1200,
-        height: 630,
-        alt: "Contact Journeys by Jibu Thomas in Calicut, Kerala",
-      },
+      buildDefaultOgImage("Contact Journeys by Jibu Thomas in Calicut, Kerala"),
     ],
   },
   twitter: {
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: "Contact Jibu Thomas — Kozhikode Desk | Journeys by Jibu Thomas",
     description:
       "Direct consultation with Jibu Thomas in Calicut for tailor-made Kerala, Wayanad & South India journeys.",
-    images: ["/images/generated/hero-kerala.webp"],
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 

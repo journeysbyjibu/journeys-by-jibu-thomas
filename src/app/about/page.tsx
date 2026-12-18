@@ -11,7 +11,12 @@ import AboutHashHandler from "./AboutHashHandler";
 import { getLiveWebsiteContent } from "@/lib/contentService";
 import { buildWhatsAppUrl, resolveContactInfo } from "@/lib/businessConfig";
 import { resolveFounderPortrait, siteConfig } from "@/config/siteConfig";
-import { generateBreadcrumbSchema, SITE_URL } from "@/lib/seo";
+import {
+  buildDefaultOgImage,
+  DEFAULT_OG_IMAGE_URL,
+  generateBreadcrumbSchema,
+  SITE_URL,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "About Jibu Thomas — Kerala Curator",
@@ -39,19 +44,16 @@ export const metadata: Metadata = {
     locale: "en_IN",
     alternateLocale: ["en_GB", "en_US", "en_AU"],
     images: [
-      {
-        url: "/images/generated/fort-kochi-heritage.webp",
-        width: 1200,
-        height: 630,
-        alt: "Jibu Thomas — Founder & Travel Curator in Calicut, Kerala",
-      },
+      buildDefaultOgImage(
+        "Jibu Thomas — Founder & Travel Curator in Calicut, Kerala"
+      ),
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "About Jibu Thomas — Kerala Curator | Journeys by Jibu Thomas",
     description: "Calicut & Kerala owner-led private travel curation — Travel, Tailored Around You.",
-    images: ["/images/generated/fort-kochi-heritage.webp"],
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 
