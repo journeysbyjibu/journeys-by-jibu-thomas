@@ -161,12 +161,14 @@ export const SITE_STRUCTURE: NavItem[] = [
     href: "/journal",
     matchPaths: ["/journal", "/blog", "/travel-guide"],
     mobileHighlights: [
+      { name: "Slow Travel in Kerala 2027", href: "/blog/slow-travel-in-kerala" },
       { name: "Seasonal Travel Guidance", href: "/journal" },
       { name: "Destination Guides", href: "/blog" },
       { name: "Frequently Asked Questions", href: "/#faq" },
       { name: "Explore Travel Guide →", href: "/journal" },
     ],
     items: [
+      { name: "Slow Travel in Kerala 2027", href: "/blog/slow-travel-in-kerala" },
       { name: "Travel Guide & Field Notes", href: "/journal" },
       { name: "All Travel Stories", href: "/blog" },
       { name: "Munnar Highlands Guide", href: "/blog/munnar-guide" },

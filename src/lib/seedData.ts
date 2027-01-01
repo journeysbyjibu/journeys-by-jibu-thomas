@@ -170,6 +170,32 @@ export const INITIAL_SERVICES = [
 
 export const INITIAL_JOURNAL = [
   {
+    id: "slow-travel-in-kerala",
+    issueNumber: "New Year 2027 Edition",
+    category: "Kerala Travel Guides",
+    categoryKey: "guides",
+    title: "“Let’s Stay a Little Longer” — Discover the art of slow travel in Kerala in 2027",
+    subtitle: "Slow Travel in Kerala in 2027 – Two 7-Day Itineraries",
+    readTime: "6 min read",
+    date: "1 January 2027 • Kerala Travel Guides",
+    image: "/images/POSTERS/kerala-slow-travel-new-year-2027.webp",
+    summary:
+      "A family holiday in Wayanad, a waterfall left off the itinerary and two ways to spend a week in Kerala with time to change your mind.",
+    fullContent: [
+      "My New Year wish for you is a little more time. A second cup of tea in the hills. A few more minutes by the water. A long lunch with people you usually see on a screen.",
+      "For a seven-day holiday, start with two places, three nights in each and one main outing a day — comparing Wayanad and Kozhikode with Munnar and Alleppey, with practical tips on coffee farms, Beypore boatyards, tea walks, backwaters, and multi-generational family travel.",
+    ],
+    takeaways: [
+      "Start with two regions over 7 days (3 nights each) for unhurried pacing",
+      "Northern Route: Kozhikode & Wayanad for coffee farms, Beypore & Malabar food",
+      "Southern Route: Munnar & Alleppey for tea hills and serene backwater canals",
+    ],
+    author: "Jibu Thomas",
+    publishedDate: "2027-01-01",
+    updatedDate: "2027-01-01",
+    order: 0,
+  },
+  {
     id: "munnar-guide",
     issueNumber: "Dispatch 01",
     category: "Destination Guides",

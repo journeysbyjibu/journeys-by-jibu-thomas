@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/journeys`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/experiences`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${SITE_URL}/blog/slow-travel-in-kerala`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/journal`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${SITE_URL}/kerala-travel-guide/christmas-new-year-in-kerala`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
@@ -57,7 +58,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
   const blogRoutes: MetadataRoute.Sitemap = (content.journal || [])
-    .filter((a: any) => isPubliclyPublished(a) && a?.id)
+    .filter(
+      (a: any) =>
+        isPubliclyPublished(a) && a?.id && a.id !== "slow-travel-in-kerala"
+    )
     .map((a: any) => ({
       url: `${SITE_URL}/blog/${a.id}`,
       lastModified: a.updatedAt ? new Date(a.updatedAt) : now,

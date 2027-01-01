@@ -90,7 +90,9 @@ export function invalidateContentCache() {
     revalidatePath("/experiences/[id]", "page");
     revalidatePath("/journal");
     revalidatePath("/kerala-travel-guide/christmas-new-year-in-kerala");
+    revalidatePath("/kerala-travel-guide/slow-travel-in-kerala");
     revalidatePath("/blog");
+    revalidatePath("/blog/slow-travel-in-kerala");
     revalidatePath("/blog/[id]", "page");
     revalidatePath("/about");
     revalidatePath("/reviews");
@@ -205,7 +207,19 @@ async function fetchWebsiteContentFromDb(): Promise<WebsiteContentData> {
         services.length ? services : INITIAL_SERVICES,
         INITIAL_SERVICES
       ),
-      journal: journal.length ? journal : INITIAL_JOURNAL,
+      journal: (() => {
+        const list = journal.length ? journal : INITIAL_JOURNAL;
+        const slowTravelSeed = INITIAL_JOURNAL.find(
+          (a) => a.id === "slow-travel-in-kerala"
+        );
+        if (
+          slowTravelSeed &&
+          !list.some((a: any) => a?.id === "slow-travel-in-kerala")
+        ) {
+          return [slowTravelSeed, ...list];
+        }
+        return list;
+      })(),
       about: aboutDoc || INITIAL_ABOUT,
       faqs: faqs.length ? faqs : INITIAL_FAQS,
       policies: policies.length ? policies : INITIAL_POLICIES,
